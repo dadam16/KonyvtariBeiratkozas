@@ -1,0 +1,60 @@
+﻿<Window x:Class="KonyvtariBeiratkozas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KonyvtariBeiratkozas"
+        mc:Ignorable="d"
+        Title="Könyvtári beiratkozás" Height="450" Width="800">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <Label Content="Név: "/>
+            <TextBox x:Name="tb_nev"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1">
+            <Label Content="Életkor: "/>
+            <TextBox x:Name="tb_eletkor" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Kedvenc műfaj: "/>
+            <ComboBox x:Name="cmb_mufaj">
+                <ComboBoxItem Content="Regény"/>
+                <ComboBoxItem Content="Sci-fi"/>
+                <ComboBoxItem Content="Romantikus"/>
+                <ComboBoxItem Content="Krimi"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3">
+            <TextBlock Text="Feliratkozások"/>
+            <WrapPanel>
+                <CheckBox x:Name="cb_hirlevel" Content="Hirlevél feliratkozás" Margin="0,0,15,5"/>
+                <CheckBox x:Name="cb_sms" Content="SMS értesítés" Margin="0,0,15,5"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4">
+            <TextBlock Text="Tagság típusa: "/>
+            <RadioButton x:Name="rb_normal" Content="Normál" GroupName="tagsag" IsChecked="True"/>
+            <RadioButton x:Name="rb_diak" Content="Diák" GroupName="tagsag"/>
+            <RadioButton x:Name="rb_nyugdijas" Content="Nyugdíjas" GroupName="tagsag"/>
+        </StackPanel>
+
+        <Button Grid.Row="5" x:Name="btn_regisztracio" Content="Mentés" Height="35" FontWeight="Bold" Click="btn_regisztracio_Click"/>
+
+        
+
+    </Grid>
+</Window>
